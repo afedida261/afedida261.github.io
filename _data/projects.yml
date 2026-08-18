@@ -1,0 +1,26 @@
+- title: "Data & Modeling Project"
+  outcome: "Replace this line with one measurable decision, prediction, or analytical outcome."
+  role: "Modeling / Analysis"
+  context: "Describe the question, constraints, and why the work mattered in two or three concise sentences."
+  contribution: "Summarize the approach you owned, including the most important analytical or modeling decision."
+  result: "Add a result, validation signal, or concrete artifact that demonstrates the quality of the work."
+  tags: ["Method", "Data source", "Core tool"]
+  report_url: ""
+
+- title: "Applied AI Project"
+  outcome: "Replace this line with the useful behavior or workflow the AI system enabled."
+  role: "AI / Evaluation"
+  context: "Explain the user need or operational problem without turning the summary into a research abstract."
+  contribution: "Describe the system design, evaluation strategy, and the part of the implementation you owned."
+  result: "State what improved, what was learned, or how reliability was demonstrated."
+  tags: ["AI method", "Evaluation", "Deployment"]
+  report_url: ""
+
+- title: "Software Delivery Project"
+  outcome: "Replace this line with the application outcome and who benefited from it."
+  role: "Engineering / Product"
+  context: "Describe the real task the application supported and the technical constraints around it."
+  contribution: "Show how you moved from requirements through implementation, integration, and verification."
+  result: "Add evidence that the application worked: adoption, performance, completion, or a delivered artifact."
+  tags: ["Application", "Integration", "Delivery"]
+  report_url: ""

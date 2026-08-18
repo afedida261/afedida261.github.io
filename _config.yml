@@ -13,14 +13,18 @@
 # you will see them accessed via {{ site.title }}, {{ site.email }}, and so on.
 # You can create any custom variable you would like, and they will be accessible
 # in the templates via {{ site.myvariable }}.
-title: "Hello. I'm Jami Gibbs."
-email: 'jami0821@gmail.com'
-description: "I'm a software developer and designer from Chicago creating useful things for the web."
+title: "Aviv Fedida"
+email: 'aviv.fedida3@gmail.com'
+description: "Answering big questions with data."
 baseurl: "" # the subpath of your site, e.g. /blog
-url: "https://jamigibbs.github.io/phantom" # the base hostname & protocol for your site, e.g. https://example.com
-twitter_username: 'jamigibbs'
-github_username: 'jamigibbs'
-medium_username: 'blog.jamigibbs.com'
+url: "https://afedida261.github.io" # the base hostname & protocol for your site, e.g. https://example.com
+twitter_username: ''
+github_username: 'afedida261'
+medium_username: ''
+linkedin_url: ''
+cv_url: '/assets/Resume.pdf'
+profile_image: '/assets/linkedin profile.jpeg'
+location: 'Long Island, NY, USA'
 
 # Build settings
 markdown: kramdown
@@ -92,13 +96,25 @@ pagination:
 ############################################################
 
 ### Phantom settings
-footer_text: '© 2018 Jami Gibbs'
-admin_name: 'Jami Gibbs'
-google_analytics: "UA-9999999-99" # Update with your own tracking ID
+footer_text: 'Aviv Fedida'
+admin_name: 'Aviv Fedida'
+google_analytics: ''
 enable_contact: false
 
 #### Phantom Navigation menu
 enable_nav: true
 nav_item:
-  - { url: '/', text: 'Home' }
-  - { url: '/about', text: 'About' }
+  - { url: '#about', text: 'About' }
+  - { url: '#work', text: 'Work' }
+  - { url: '#capabilities', text: 'Capabilities' }
+  - { url: '#experience', text: 'Experience' }
+
+exclude:
+  - AGENTS.md
+  - CHANGELOG.md
+  - Gemfile
+  - Gemfile.lock
+  - LICENSE
+  - README.md
+  - docs/agents
+  - phantom.gemspec

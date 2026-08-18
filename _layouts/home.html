@@ -1,38 +1,152 @@
-{% include header.html %}
+---
+layout: default
+---
 
-    {% include home-hero.html %}
-
-    <main id="portfolio">
-      <div class="container">
-        <div class="row">
-          <div class="col-md-12">
-
-            {% if site.section_title != '' %}
-            <h2 class="section-title text-center">{{ site.section_title }}</h2>
-            {% endif %}
-            {% if site.section_subtitle != '' %}
-            <p class="section-subtitle text-center">{{ site.section_subtitle }}</p>
-            {% endif %}
-
-            <div class="break"></div>
-
-            {% for post in paginator.posts %}
-              <div class="wow fadeIn">
-              {% if post.position == "left" %}
-                {% include content-left.html %}
-              {% endif %}
-
-              {% if post.position == "right" %}
-                {% include content-right.html %}
-              {% endif %}
-              </div>
-            {% endfor %}
-
-            {% include pagination.html %}
-
+<div class="site-shell">
+  <aside class="profile-rail" aria-label="Profile and navigation">
+    <div class="profile-rail__inner">
+      <div class="identity-head">
+        <img class="profile-photo" src="{{ site.profile_image | relative_url }}" alt="Portrait of Aviv Fedida">
+        <div class="identity-copy">
+          <p class="eyebrow">Data Science / AI / ML</p>
+          <a class="profile-name" href="#top" aria-label="Back to top">Aviv Fedida</a>
+          <div class="profile-links profile-links--primary" aria-label="Primary links">
+            <a href="mailto:{{ site.email }}">Email</a>
+            <a href="https://github.com/{{ site.github_username }}" rel="me">GitHub</a>
+            <a href="{{ site.cv_url | relative_url }}" target="_blank" rel="noopener">Resume</a>
           </div>
         </div>
       </div>
-    </main>
 
-{% include footer.html %}
+      <p class="profile-summary">Turning big questions into clear answers with data.</p>
+      <p class="profile-location">{{ site.location }}</p>
+
+      <nav class="section-nav" aria-label="Portfolio sections">
+        <ol>
+          <li><a href="#about"><span>01</span> About</a></li>
+          <li><a href="#work"><span>02</span> Selected work</a></li>
+          <li><a href="#capabilities"><span>03</span> Capabilities</a></li>
+          <li><a href="#experience"><span>04</span> Experience</a></li>
+        </ol>
+      </nav>
+    </div>
+  </aside>
+
+  <main class="portfolio" id="main-content">
+    <section class="portfolio-section portfolio-section--intro about-section" id="about" aria-labelledby="about-title" data-reveal>
+      <div class="page-meta" id="top">
+        <span>Portfolio / 2026</span>
+        <span>{{ site.location }}</span>
+      </div>
+      <div class="section-heading">
+        <p class="section-number">01</p>
+        <div>
+          <p class="section-kicker">Data scientist and engineer</p>
+          <h1 id="about-title">About</h1>
+        </div>
+      </div>
+      <div class="about-copy">
+        <p>I am a data scientist and engineer based in New York. I love building tools and exploring techniques that bring quantitative clarity to big questions, especially in public policy, scientific research, and any domain that could benefit from focused innovation.</p>
+        <p>Whether the task is visualizing data through statistical analysis or building autonomous AI agents to handle a workflow, my focus is on creating clear, simple, high-quality tools.</p>
+        <blockquote>
+          <p>&ldquo;A person who sees Quality and feels it as he works is a person who cares. A person who cares about what he sees and does is a person who has some characteristic of quality.&rdquo;</p>
+          <cite>Robert M. Pirsig, <em>Zen and the Art of Motorcycle Maintenance</em></cite>
+        </blockquote>
+      </div>
+    </section>
+
+    <section class="portfolio-section" id="work" aria-labelledby="work-title" data-reveal>
+      <div class="section-heading">
+        <p class="section-number">02</p>
+        <div>
+          <h2 id="work-title">Selected work</h2>
+          <p>Expandable project summaries designed to surface the problem, contribution, and evidence without requiring separate case-study pages.</p>
+        </div>
+      </div>
+
+      <div class="project-list">
+        {% for project in site.data.projects %}
+          <article class="project" data-project>
+            <button class="project-trigger" type="button" aria-expanded="false" aria-controls="project-panel-{{ forloop.index }}">
+              <span class="project-index">0{{ forloop.index }}</span>
+              <span class="project-heading">
+                <span class="project-title">{{ project.title }}</span>
+                <span class="project-outcome">{{ project.outcome }}</span>
+              </span>
+              <span class="project-role">{{ project.role }}</span>
+              <span class="project-toggle" aria-hidden="true">+</span>
+            </button>
+            <div class="project-panel" id="project-panel-{{ forloop.index }}" hidden>
+              <div class="project-detail">
+                <p class="detail-label">Context</p>
+                <p>{{ project.context }}</p>
+              </div>
+              <div class="project-detail">
+                <p class="detail-label">Contribution</p>
+                <p>{{ project.contribution }}</p>
+              </div>
+              <div class="project-detail">
+                <p class="detail-label">Result</p>
+                <p>{{ project.result }}</p>
+              </div>
+              <div class="project-footer">
+                <ul class="tag-list" aria-label="Technologies">
+                  {% for tag in project.tags %}<li>{{ tag }}</li>{% endfor %}
+                </ul>
+                {% if project.report_url and project.report_url != '' %}<a class="text-link" href="{{ project.report_url }}">Full report &middot; PDF</a>{% endif %}
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="portfolio-section" id="capabilities" aria-labelledby="capabilities-title" data-reveal>
+      <div class="section-heading">
+        <p class="section-number">03</p>
+        <div>
+          <h2 id="capabilities-title">Capabilities</h2>
+          <p>A focused range from analytical framing to production-minded delivery.</p>
+        </div>
+      </div>
+      <div class="capability-grid">
+        {% for capability in site.data.capabilities %}
+          <article class="capability">
+            <p class="capability-index">0{{ forloop.index }}</p>
+            <h3>{{ capability.title }}</h3>
+            <p>{{ capability.description }}</p>
+            <p class="tool-line">{{ capability.tools }}</p>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="portfolio-section" id="experience" aria-labelledby="experience-title" data-reveal>
+      <div class="section-heading">
+        <p class="section-number">04</p>
+        <div>
+          <h2 id="experience-title">Experience &amp; education</h2>
+          <p>A concise record of the places where the work and thinking developed.</p>
+        </div>
+      </div>
+      <div class="ledger">
+        {% for entry in site.data.experience %}
+          <article class="ledger-row">
+            <p class="ledger-date">{{ entry.date }}</p>
+            <div>
+              <h3>{{ entry.title }}</h3>
+              <p class="ledger-place">{{ entry.place }}</p>
+              <p>{{ entry.summary }}</p>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+      <a class="text-link" href="{{ site.cv_url | relative_url }}" target="_blank" rel="noopener">View resume <span aria-hidden="true">&rarr;</span></a>
+    </section>
+
+    <footer class="site-footer">
+      <p>&copy; 2026 Aviv Fedida</p>
+      <a href="#top">Back to top <span aria-hidden="true">&uarr;</span></a>
+    </footer>
+  </main>
+</div>
