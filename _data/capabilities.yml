@@ -1,0 +1,11 @@
+- title: "Data & Modeling"
+  description: "Frame ambiguous questions, build defensible analyses, and validate models against the decisions they need to support."
+  tools: "Statistics / experimentation / forecasting / machine learning"
+
+- title: "AI Systems"
+  description: "Design applied AI workflows with deliberate evaluation, useful interfaces, and attention to reliability."
+  tools: "LLMs / retrieval / evaluation / automation"
+
+- title: "Software Delivery"
+  description: "Turn analytical work into maintainable applications, APIs, and tools that people can actually use."
+  tools: "Python / APIs / data products / deployment"
